@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Tasks</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+    <div class="container mt-4">
+        <h2>My Tasks</h2>
+
+        <form action="/task/viewTask" method="get" class="row mb-4">
+            <div class="col-md-3">
+                <input type="text" name="search" value="<%= search %>" class="form-control" placeholder="Search Task ...">
+            </div>
+
+            <div class="col-md-2">
+                <select name="priority" class="form-control" >
+                    <option value="">All Priority</option>
+                    <option value="High" <%= priority==="High"?"selected":"" %>>High</option>
+                    <option value="Medium" <%= priority==="Medium"?"selected":"" %>>Medium</option>
+                    <option value="Low" <%= priority==="Low"?"selected":"" %>>Low</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select name="status" class="form-control" >
+                    <option value="">All Status</option>
+                    <option value="Pending" <%= status==="Pending"?"selected":"" %>>Pending</option>
+                    <option value="In Progress" <%= status==="In Progress"?"selected":"" %>>In Progress</option>
+                    <option value="Completed" <%= status==="Completed"?"selected":"" %>>Completed</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            Apply
+        </button>
+    </div>
+        </form>
+
+        <hr>
+
+        <% if (overdueTasks && overdueTasks.length > 0) { %>
+            <h3 class="mt-4"><i class="bi bi-calendar-event"></i> Overdue Tasks</h3>
+            <div class="row">
+                <% overdueTasks.forEach(task => { %>
+                <div class="col-md-4 mb-4"> <!-- 3 cards per row -->
+    <div class="card h-100 shadow-sm text-center">
+        <div class="card-header">
+            <span class="badge 
+                <%= task.priority === 'High' ? 'bg-danger' : 
+                task.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+                <%= task.priority %>
+            </span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><%= task.title %></h5>
+            <% if (task.status) { %>
+             <p class="card-text"><%= task.status %></p>
+            <% } %>
+            <a href="/task/viewTask/<%= task._id %>" class="btn btn-primary btn-sm">View</a>
+        </div>
+        <div class="card-footer text-muted">
+           <small class="text-muted">Deadline: <%= task.deadline.toDateString() %></small> 
+        <div class="btn-group">
+        <form action="/task/delete/<%= task._id %>" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        <form action="/task/update/<%= task._id %>" method="post">
+            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                <% if (task.status === "Pending") { %>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+               
+                <% } else if (task.status === "In Progress") { %>
+                    <option value="Completed">Completed</option>
+                
+                <% } else if (task.status === "Completed") { %>
+                    <option value="Completed">Completed</option>
+                <% } else { %>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                <% } %>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-success">Update Status</button> 
+        </form></div>
+        </div>
+    </div>
+</div>
+                <% }) %>
+            </div>
+        <% } %>
+
+
+<% if (todayTasks && todayTasks.length > 0) { %>
+            <h3 class="mt-4"><i class="bi bi-calendar-event"></i> Today</h3>
+            <div class="row">
+                <% todayTasks.forEach(task => { %>
+                <div class="col-md-4 mb-4"> <!-- 3 cards per row -->
+    <div class="card h-100 shadow-sm text-center">
+        <div class="card-header">
+            <span class="badge 
+                <%= task.priority === 'High' ? 'bg-danger' : 
+                task.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+                <%= task.priority %>
+            </span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><%= task.title %></h5>
+            <% if (task.status) { %>
+             <p class="card-text"><%= task.status %></p>
+            <% } %>
+            <a href="/task/viewTask/<%= task._id %>" class="btn btn-primary btn-sm">View</a>
+        </div>
+        <div class="card-footer text-muted">
+           <small class="text-muted">Deadline: <%= task.deadline.toDateString() %></small> 
+        <div class="btn-group">
+        <form action="/task/delete/<%= task._id %>" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        <form action="/task/update/<%= task._id %>" method="post">
+            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                <% if (task.status === "Pending") { %>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+               
+                <% } else if (task.status === "In Progress") { %>
+                    <option value="Completed">Completed</option>
+                
+                <% } else if (task.status === "Completed") { %>
+                    <option value="Completed">Completed</option>
+                <% } else { %>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                <% } %>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-success">Update Status</button> 
+        </form></div>
+        </div>
+    </div>
+</div>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <% if (tomorrowTasks && tomorrowTasks.length > 0) { %>
+            <h3 class="mt-4"><i class="bi bi-calendar-event"></i> Tomorrow</h3>
+            <div class="row">
+                <% tomorrowTasks.forEach(task => { %>
+                <div class="col-md-4 mb-4"> <!-- 3 cards per row -->
+    <div class="card h-100 shadow-sm text-center">
+        <div class="card-header">
+            <span class="badge 
+                <%= task.priority === 'High' ? 'bg-danger' : 
+                task.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+                <%= task.priority %>
+            </span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><%= task.title %></h5>
+            <% if (task.status) { %>
+             <p class="card-text"><%= task.status %></p>
+            <% } %>
+            <a href="/task/viewTask/<%= task._id %>" class="btn btn-primary btn-sm">View</a>
+        </div>
+        <div class="card-footer text-muted">
+           <small class="text-muted">Deadline: <%= task.deadline.toDateString() %></small> 
+        <div class="btn-group">
+        <form action="/task/delete/<%= task._id %>" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        <form action="/task/update/<%= task._id %>" method="post">
+            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                <% if (task.status === "Pending") { %>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+               
+                <% } else if (task.status === "In Progress") { %>
+                    <option value="Completed">Completed</option>
+                
+                <% } else if (task.status === "Completed") { %>
+                    <option value="Completed">Completed</option>
+                <% } else { %>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                <% } %>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-success">Update Status</button> 
+        </form></div>
+        </div>
+    </div>
+</div>
+                <% }) %>
+            </div>
+        <% } %>
+
+
+<!-- 📅 WEEK TASKS -->
+<% if (weekTasks &&  weekTasks.length > 0) { %>
+            <h3 class="mt-4"><i class="bi bi-calendar-event"></i> This Week</h3>
+            <div class="row">
+                <% weekTasks.forEach(task => { %>
+                <div class="col-md-4 mb-4"> <!-- 3 cards per row -->
+    <div class="card h-100 shadow-sm text-center">
+        <div class="card-header">
+            <span class="badge 
+                <%= task.priority === 'High' ? 'bg-danger' : 
+                task.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+                <%= task.priority %>
+            </span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><%= task.title %></h5>
+            <% if (task.status) { %>
+             <p class="card-text"><%= task.status %></p>
+            <% } %>
+            <a href="/task/viewTask/<%= task._id %>" class="btn btn-primary btn-sm">View</a>
+        </div>
+        <div class="card-footer text-muted">
+           <small class="text-muted">Deadline: <%= task.deadline.toDateString() %></small> 
+        <div class="btn-group">
+        <form action="/task/delete/<%= task._id %>" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        <form action="/task/update/<%= task._id %>" method="post">
+            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                <% if (task.status === "Pending") { %>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+               
+                <% } else if (task.status === "In Progress") { %>
+                    <option value="Completed">Completed</option>
+                
+                <% } else if (task.status === "Completed") { %>
+                    <option value="Completed">Completed</option>
+                <% } else { %>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                <% } %>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-success">Update Status</button> 
+        </form></div>
+        </div>
+    </div>
+</div>
+                <% }) %>
+            </div>
+        <% } %>
+
+
+<!-- 📅 LATER TASKS -->
+<% if (laterTasks && laterTasks.length > 0) { %>
+            <h3 class="mt-4"><i class="bi bi-calendar-event"></i> Later</h3>
+            <div class="row">
+                <% laterTasks.forEach(task => { %>
+                <div class="col-md-4 mb-4"> <!-- 3 cards per row -->
+    <div class="card h-100 shadow-sm text-center">
+        <div class="card-header">
+            <span class="badge 
+                <%= task.priority === 'High' ? 'bg-danger' : 
+                task.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+                <%= task.priority %>
+            </span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><%= task.title %></h5>
+            <% if (task.status) { %>
+             <p class="card-text"><%= task.status %></p>
+            <% } %>
+            <a href="/task/viewTask/<%= task._id %>" class="btn btn-primary btn-sm">View</a>
+        </div>
+        <div class="card-footer text-muted">
+           <small class="text-muted">Deadline: <%= task.deadline.toDateString() %></small> 
+        <div class="btn-group">
+        <form action="/task/delete/<%= task._id %>" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+        <form action="/task/update/<%= task._id %>" method="post">
+            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                <% if (task.status === "Pending") { %>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+               
+                <% } else if (task.status === "In Progress") { %>
+                    <option value="Completed">Completed</option>
+                
+                <% } else if (task.status === "Completed") { %>
+                    <option value="Completed">Completed</option>
+                <% } else { %>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                <% } %>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-success">Update Status</button> 
+        </form></div>
+        </div>
+    </div>
+</div>
+                <% }) %>
+            </div>
+        <% } %>
+
+<hr>
+
+<!-- 📄 PAGINATION -->
+<div>
+
+<% if(currentPage > 1){ %>
+    <a href="?page=<%= currentPage-1 %>&search=<%= search %>&priority=<%= priority %>&status=<%= status %>">
+        Prev
+    </a>
+<% } %>
+
+Page <%= currentPage %> of <%= totalPages %>
+
+<% if(currentPage < totalPages){ %>
+    <a href="?page=<%= currentPage+1 %>&search=<%= search %>&priority=<%= priority %>&status=<%= status %>">
+        Next
+    </a>
+<% } %>
+
+</div>
+
+
+    <%- include('./partials/script') %>
+</body>
+</html>

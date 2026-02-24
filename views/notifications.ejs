@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-4">
+        <h2>Notifications</h2>
+        <% if (notifications.length === 0) { %>
+         <p>No notifications</p>
+        
+        <% } else { %>
+            <ul class="list-group">
+                <% notifications.forEach(n => { %>
+                 <li class="list-group-item">
+                    <i class="bi bi-exclamation-circle text-danger"></i>
+                    <%= n.message %>
+                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 12px ; " 
+                    class="badge <%= n.isRead ? 'bg-success': 'bg-danger' %>"><%= n.isRead? "Read" : "Unread" %></span>
+                 </li>
+                <% }) %>
+            </ul>
+        <% } %>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+</html>

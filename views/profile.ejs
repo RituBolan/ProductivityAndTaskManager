@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body class="bg-light">
+    <%- include('./partials/nav') %>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow-sm  rounded-4 p-4">
+                    <h3 class="mb-4 text-center">Profile</h3>
+
+                    <img src="<%= user.profileImageUrl || '/images/default.jpg' %>" class="rounded-circle mb-3" 
+                    width="120" height="120" style="object-fit: cover;">
+
+                    <h4 class="fw-bold"><%= user.name %></h4>
+                    <p class="text-muted mb-2"><strong>Email: </strong><%= user.email %></p>
+                    <p class="text-muted mb-2"><strong>Mobile No.: </strong><%= user.phone %></p>
+                    <p class="text-muted mb-2"><strong>Date Of Birth: </strong><%= user.dateOfBirth.toDateString() %></p>
+                    <p class="text-muted mb-2"><strong>Gender: </strong><%= user.gender %></p>
+
+
+                    <hr class="mb-4">
+
+                    <p class="text-muted">
+                        <strong>Member Since:</strong>
+                        <%= new Date(user.createdAt).toDateString() %>
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <a href="/profile/edit" class="btn btn-primary btn-sm px-4 rounded-pill">Edit Profile</a>
+                        <a href="/dashboard" class="btn btn-primary btn-sm px-4 rounded-pill">Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<%- include('./partials/script') %>
+    
+</body>
+</html>

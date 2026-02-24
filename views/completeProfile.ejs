@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-5">
+        <h2>Complete Your Profile</h2>
+
+        <form action="/user/complete-profile" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label>Profile Image</label>
+                <input type="file" name="profileImage" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Date Of Birth *</label>
+                <input type="date" name="dateOfBirth" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Phone *</label>
+                <input type="text" name="phone" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Gender </label>
+                <select name="gender" class="form-control">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+
+        </form>
+    </div>
+    <% include('./partials/script') %>
+</body>
+</html>

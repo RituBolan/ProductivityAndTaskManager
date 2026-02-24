@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Details</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="mt-4">
+        <h2><%= task.title %></h2>
+        <p><strong>Description: </strong> <%= task.description %></p>
+        <p><strong>Priority: </strong><%= task.priority %></p>
+        <p><strong>Status: </strong><%= task.status %></p>
+        <p><strong>Deadline: </strong><%= task.deadline.toISOString().slice(0,10) %></p>
+    </div>
+     
+    <hr>
+    <button onclick="toggleEdit()" class="btn btn-primary">Edit Task</button>
+
+    <div id="editForm" style="display: none; margin-top: 20px;">
+        <form action="/task/viewTask/<%= task._id %>/edit" method="post">
+            <label>Priority</label>
+            <select name="priority">
+                <option <%= task.priority === "High" ? "selected" : "" %>>High</option>
+                <option <%= task.priority === "Medium" ? "selected" : "" %>>Medium</option>
+                <option <%= task.priority === "Low" ? "selected" : "" %>>Low</option>
+            </select>
+
+            <label>Status</label>
+            <select name="status">
+                <option <%= task.status === "Pending" ? "selected" : "" %>>Pending</option>
+                <option <%= task.status === "In Progress" ? "selected" : "" %>>In Progress</option>
+                <option <%= task.status === "Completed" ? "selected" : "" %>>Completed</option>
+            </select>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" value="<%= task.deadline.toISOString().slice(0,10) %>">
+            <br><br>
+
+            <button type="submit">Save Changes</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleEdit(){
+            const form=document.getElementById('editForm');
+            form.style.display= form.style.display=== 'none'? 'block' : 'none';
+        }
+    </script>
+    
+    <%- include('./partials/script') %>
+</body>
+</html>

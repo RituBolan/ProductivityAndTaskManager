@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Dashboard</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-4">
+        <h2>Dashboard</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Task Completed</h5>
+                        <p class="display-6 text-success w-100"><%= completedTasksCount %></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Productivity Score</h5>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-info rounded-pill" role="progressbar" style="width:<%= completionRate %>%;">
+                                <%= completionRate %>%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Overdue Task</h5>
+                        <p class="display-6 text-danger w-200"><%= overdueTasksCount %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6">
+                <h4 class="mb-3 text-danger">Overdue Tasks</h4>
+                <div id="overdueTasksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+                    <div class="carousel-indicators">
+                        <% overdueTasks.forEach((task, index) => { %>
+                         <button type="button" data-bs-target="#overdueTasksCarousel" data-bs-slide-to="<%= index %>"
+                            class="<%= index === 0 ? 'active' : '' %>" aria-current="<%= index === 0 ? 'true' : 'false' %>"></button>
+                        <% }) %>
+                    </div>
+                    <div class="carousel-inner">
+                        <% overdueTasks.forEach((task, index) => { %>
+                         <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                            <div class="card text-center shadow-sm">
+                                <div class="card-header">
+                                    <span class="badge
+                                    <%= task.priority === 'High' ? 'bg-danger' : 
+                        task.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+                        <%= task.priority %></span>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title"><%= task.title %></h5>
+                                    <p class="card-text"><%= task.description %></p>
+                                </div>
+                                <div class="card-footer text-muted">
+                                    Deadline: <%= task.deadline.toDateString() %>
+                                </div>
+                            </div>
+                         </div>
+                        <% }) %>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#overdueTasksCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#overdueTasksCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h4 class="mb-3 text-success">Completed This Week</h4>
+                <div id="completedTasksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
+
+                    <div class="carousel-indicators">
+                        <% completedTasks.forEach((task, index) => { %>
+                            <button type="button" data-bs-target="#completedTasksCarousel" data-bs-slide-to="<%= index %>" 
+                                class="<%= index === 0 ? 'active' : '' %>" aria-current="<%= index === 0 ? 'true' : 'false' %>"></button>
+                        <% }) %>
+                    </div>
+
+                    <div class="carousel-inner">
+                        <% completedTasks.forEach((task, index) => { %>
+                            <div class="carousel-item <%= index===0 ? 'active' : '' %>">
+                                <div class="card text-center  shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><%= task.title %></h5>
+                                        <p class="card-text"><%= task.description %></p>
+                                        <span class="badge bg-success">Completed</span>
+                                    </div>
+                                    <div class="card-footer text-muted">
+                                        Deadline: <%= task.deadline.toDateString() %>
+                                    </div>
+                                </div>
+                            </div>
+                         
+                        <% }) %>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#completedTasksCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#completedTasksCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark" data-bs-theme="dark">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="/about">UrBuddy</a> 
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+    data-bs-target="#navbarNavDropdown" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+      <ul class="navbar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/">Home</a>
+        </li>
+        
+
+        <% if (locals.user) { %>
+
+          <li class="nav-item">
+          <a class="nav-link" href="/dashboard">Dashboard</a>
+        </li>
+
+         <li class="nav-item">
+          <a class="nav-link" href="/task/viewTask">View Tasks</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/task/createTask">Add Task</a>
+        </li>
+        
+        <% } else { %>
+         
+
+        <li class="nav-item">
+          <a class="nav-link" href="/user/signup">Create Account</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/user/signin">Sign In</a>
+        </li>
+      
+      <% } %>
+      </ul>
+
+      <% if (locals.user) { %>
+
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item dropdown">
+
+        <a class="nav-link position-relative" href="#" id="notificationDropdown" role="button"
+        data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-bell fs-4" ></i>
+          <% if (unreadCount > 0) { %>
+           <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            <%= unreadCount %>
+           </span>
+          <% } %>
+        </a>
+
+
+        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="notificationDropdown"
+        style="width: 350px; max-height: 400px; overflow-y: auto;">
+      <li class="dropdown-header d-flex justify-content-between align-items-center"><span class="fw-bold">
+        Notifications
+      </span></li>
+
+      <li>
+  <button 
+    type="button"
+    onclick="markAllRead()"
+    class="dropdown-item text-center text-primary"
+  >
+    Mark All as Read
+  </button>
+</li>
+
+      <% if (notifications.length === 0) { %>
+       <li class="dropdown-item text-muted">No Notifications</li>
+      <% } %>
+
+
+      <% notifications.forEach(n => { %>
+       <li>
+        <form>
+          <button type="button" onclick="markRead('<%= n._id %>')"
+          class="dropdown-item text-start <%= n.isRead ? '' : 'fw-bold bg-light' %>">
+            <%= n.message %>
+          </button>
+          </form>
+       </li>
+
+       <li><hr class="dropdown-divider"></li>
+
+       
+      
+      <% }) %>
+      
+      <li><a class="dropdown-item text-center text-primary" href="/notification">View All</a></li>
+       
+    </ul>
+       
+      
+
+      <li class="nav-item-dropdown">
+
+        <a href="/profile" class="nav-link dropdown-toggle d-flex align-items-center gap-2" role="button" data-bs-toggle="dropdown">
+          <% if (locals.user.profileImageUrl) { %>
+           <img src="<%= locals.user.profileImageUrl || '/images/default.jpg' %>" class="rounded-circle" width="35" height="35" style="object-fit: cover;">
+          
+          <% } %>
+          <span><%= locals.user.name %></span>
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+
+            <li><a class="dropdown-item" href="/profile">View Profile</a></li>
+            <li><a class="dropdown-item" href="/dashboard">Dashboard</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/user/logout">Log Out</a></li>
+          </ul>
+
+      </li>
+    </ul>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<script>
+  async function markRead(id) {
+    await fetch(`/notification/read/${id}`,{
+      method: "POST"
+    });
+    location.reload();
+  }
+
+  async function markAllRead(){
+    await fetch(`/notification/mark-all`,{
+      method: "POST"
+    });
+    location.reload();
+  }
+</script>
