@@ -62,18 +62,26 @@ async function handlePostSignup(req,res){
         }
 }
 
-async function handlePostCompleteProfile(req, res){
-    const profileImageUrl= req.file? "/uploads/"+ req.file.filename : undefined;
-    
-    await User.findByIdAndUpdate(req.user._id, {
-        dateOfBirth: req.body.dateOfBirth,
-        gender: req.body.gender,
-        phone: req.body.phone,
-        profileImageUrl,
-        isProfileComplete: true,
-    });
-    
-    res.redirect("/dashboard");
+async function handlePostCompleteProfile(req, res) {
+    try {
+        const updateData = {
+            dateOfBirth: req.body.dateOfBirth,
+            gender: req.body.gender,
+            phone: req.body.phone,
+            isProfileComplete: true,
+        };
+
+        if (req.file) {
+            updateData.profileImageUrl = req.file.path;
+        }
+
+        await User.findByIdAndUpdate(req.user._id, updateData);
+
+        res.redirect("/dashboard");
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error completing profile");
+    }
 }
 
 module.exports= {

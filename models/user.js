@@ -21,7 +21,7 @@ const userSchema= new mongoose.Schema({
     },
     profileImageUrl:{
         type: String,
-        default: "/images/default.jpg",
+        default: "https://res.cloudinary.com/dhtpcpdy7/image/upload/v1772108232/default_liwn6a.jpg",
     },
     phone: {
         type: String,
